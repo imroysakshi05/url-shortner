@@ -1,12 +1,10 @@
-from sqlalchemy.orm import DeclarativeBase
+from app.db.base_class import Base
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import String, DateTime, func
 from datetime import datetime
 
 
 
-class Base(DeclarativeBase):
-    pass
 
 
 class URL(Base):
