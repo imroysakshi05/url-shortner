@@ -1,17 +1,20 @@
 from app.db.base_class import Base
 from sqlalchemy.orm import Mapped, mapped_column
-from sqlalchemy import String, DateTime, func
+from sqlalchemy import String, DateTime, func, ForeignKey
 from datetime import datetime
-
-
-
 
 
 class URL(Base):
     __tablename__ = "urls"
+    
 
     id: Mapped[int] = mapped_column(
         primary_key=True
+    )
+
+    owner_id: Mapped[int] = mapped_column(
+    ForeignKey("users.id"),
+    nullable=False,
     )
 
     original_url: Mapped[str] = mapped_column(
